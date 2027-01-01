@@ -84,11 +84,12 @@ main.nonav{padding-bottom:calc(104px + var(--bottom))}
 #nav{--x:50px;position:fixed;left:50%;transform:translateX(-50%);bottom:0;width:100%;max-width:560px;height:calc(58px + var(--bottom));padding:0 14px var(--bottom);display:flex;color:#e9d9c2;z-index:5;filter:drop-shadow(0 -5px 14px #5c260026);transition:--x .55s cubic-bezier(.5,0,.15,1)}
 #nav[hidden]{display:none}
 #nav:before{content:"";position:absolute;inset:0;z-index:-2;background:var(--ink);border-radius:16px 16px 0 0;-webkit-mask:radial-gradient(circle 32px at var(--x) 4px,#0000 97%,#000);mask:radial-gradient(circle 32px at var(--x) 4px,#0000 97%,#000)}
-#nav .ball{position:absolute;z-index:-1;left:-26px;top:-22px;width:52px;height:52px;border-radius:50%;background:linear-gradient(140deg,var(--yellow),var(--orange));transform:translateX(var(--x))}
+#nav .ball{position:absolute;z-index:-1;left:-26px;top:-22px;width:52px;height:52px;transform:translateX(var(--x))}
+#nav .ball b{display:block;height:100%;border-radius:50%;background:linear-gradient(140deg,var(--yellow),var(--orange))}
 #nav button{flex:1;min-width:0;height:58px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding-bottom:7px;gap:2px;font-size:10.5px;font-weight:600;transition:color .3s}
 #nav .i{position:relative;display:block;height:24px;transition:transform .4s cubic-bezier(.3,1.5,.5,1),color .3s}
 #nav .i svg{width:22px;height:22px;display:block}
-#nav button.on{color:var(--yellow);font-weight:700}
+#nav button.cur{color:var(--yellow);font-weight:700}
 #nav button.on .i{transform:translateY(-18px) scale(1.1);color:var(--ink);transition-delay:.16s}
 .badge{position:absolute;right:-12px;top:-7px;min-width:19px;height:19px;padding:0 5px;border-radius:99px;background:var(--price);color:var(--ink);font-weight:800;font-size:11.5px;display:grid;place-items:center}
 #nav .on .badge{background:#fff;box-shadow:0 2px 6px #0003}
