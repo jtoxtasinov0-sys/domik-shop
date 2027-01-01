@@ -101,7 +101,7 @@ function card(p) {
     <button class="open" data-open="${p.id}">
       <span class="ph ${p.image_type}"><img src="${esc(p.image)}" alt="" loading="lazy" decoding="async"></span>
       <span class="info"><span class="n">${esc(p.name)}</span><span class="c">${esc(p.category)}</span>
-      <span class="cost">${p.old_price ? `<s>${som(p.old_price)}</s>` : ''}<b>${priceText(p)}</b></span></span>
+      <span class="cost">${p.old_price ? `<s>${som(p.old_price)}</s>` : ''}<b>${priceText(p)}</b></span>${discount(p) ? `<span class="save">${som(p.old_price - p.price)} tejaysiz</span>` : ''}</span>
     </button>
     ${p.price == null
       ? `<button class="add ask" data-ask="${p.id}" aria-label="Narxini so'rash">${ic('msg')}</button>`
@@ -223,14 +223,84 @@ function render() {
     const n = Math.round(e.target.scrollLeft / (e.target.firstElementChild.offsetWidth + 12));
     app.querySelectorAll('.dots i').forEach((d, i) => d.classList.toggle('on', i === n));
   }, { passive: true });
+  autoHero();
 }
+// Panel bir marta quriladi, keyin faqat belgi suriladi: shunda rang bo'limdan bo'limga silliq o'tadi.
+const tabs = { home: 'home', categories: 'categories', catalog: 'categories', likes: 'likes', stores: 'stores', cart: 'cart' };
 function drawNav(hide) {
   const nav = $('#nav');
+  if (!nav.firstChild) {
+    const b = (go, icon, t) => `<button data-go="${go}">${ic(icon)}${t}</button>`;
+    nav.innerHTML = '<i class="ind"></i>' + b('home', 'home', 'Asosiy') + b('categories', 'grid', 'Turkumlar')
+      + `<button class="fab" data-go="cart" aria-label="Savat">${ic('cart')}<span class="badge"></span></button>`
+      + b('likes', 'heart', 'Sevimli') + b('stores', 'store', "Do'konlar");
+  }
   nav.hidden = hide;
-  const b = (go, icon, t) => `<button data-go="${go}" class="${view.name === go ? 'on' : ''}">${ic(icon)}${t}</button>`;
-  nav.innerHTML = b('home', 'home', 'Asosiy') + b('categories', 'grid', 'Turkumlar')
-    + `<button class="fab" data-go="cart" aria-label="Savat">${ic('cart')}${count() ? `<span class="badge">${count()}</span>` : ''}</button>`
-    + b('likes', 'heart', 'Sevimli') + b('stores', 'store', "Do'konlar");
+  const badge = $('.badge', nav);
+  if (badge.textContent !== String(count() || '')) {
+    badge.textContent = count() || '';
+    badge.classList.remove('pop');
+    void badge.offsetWidth;
+    badge.classList.add('pop');
+  }
+  nav.querySelectorAll('button').forEach((x) => x.classList.toggle('on', tabs[view.name] === x.dataset.go));
+  placeInd();
+}
+function placeInd() {
+  const on = $('#nav button.on:not(.fab)');
+  const ind = $('#nav .ind');
+  if (!ind) return;
+  ind.style.opacity = on ? 1 : 0;
+  if (!on || !on.offsetWidth) return;
+  ind.style.width = on.offsetWidth - 4 + 'px';
+  ind.style.transform = `translateX(${on.offsetLeft + 2}px)`;
+}
+addEventListener('resize', placeInd);
+
+const calm = matchMedia('(prefers-reduced-motion: reduce)');
+function bounce(el) {
+  if (!calm.matches) el?.animate([{ transform: 'none' }, { transform: 'scale(1.22,.78)' }, { transform: 'scale(.88,1.16) translateY(-9px)' }, { transform: 'scale(1.08,.94)' }, { transform: 'none' }], { duration: 520, easing: 'ease-out' });
+}
+// Mahsulot rasmi yuqoriga sakrab, savatga tushadi
+function fly(img, target) {
+  if (calm.matches || !img || !target) return;
+  const a = img.getBoundingClientRect();
+  const b = target.getBoundingClientRect();
+  const x0 = a.left + a.width / 2 - 42, x1 = b.left + b.width / 2 - 42, y1 = b.top + b.height / 2 - 42;
+  const y0 = Math.min(a.top + a.height / 2 - 42, y1 - 40);
+  const top = Math.max(8, y0 - 110);
+  const el = document.createElement('div');
+  el.className = 'fly';
+  el.innerHTML = `<div><img src="${esc(img.getAttribute('src'))}" alt=""></div>`;
+  document.body.append(el);
+  const duration = 780;
+  el.animate([{ transform: `translateX(${x0}px)` }, { transform: `translateX(${x1}px)` }], { duration, easing: 'ease-in-out', fill: 'forwards' });
+  el.firstChild.animate([{ transform: `translateY(${y0}px)`, easing: 'cubic-bezier(.2,.7,.4,1)' }, { transform: `translateY(${top}px)`, offset: 0.4, easing: 'cubic-bezier(.6,0,.9,.5)' }, { transform: `translateY(${y1}px)` }], { duration, fill: 'forwards' });
+  el.firstChild.firstChild.animate([{ transform: 'scale(.6)', opacity: 0.4 }, { transform: 'scale(1.1) rotate(-8deg)', opacity: 1, offset: 0.3 }, { transform: 'scale(.25) rotate(25deg)', opacity: 0.9 }], { duration, fill: 'forwards' });
+  setTimeout(() => { el.remove(); bounce(target); buzz('medium'); }, duration);
+}
+// Yangi sahifa ochilganda kartochkalar navbat bilan chiqadi
+let enterT;
+function enter() {
+  const app = $('#app');
+  app.querySelectorAll('.grid,.row,.cgrid').forEach((g) => [...g.children].slice(0, 8).forEach((c, i) => c.style.setProperty('--i', i)));
+  app.classList.add('enter');
+  clearTimeout(enterT);
+  enterT = setTimeout(() => app.classList.remove('enter'), 900);
+}
+// Banner o'zi aylanadi, mijoz qo'l tekkizsa to'xtaydi
+let heroT;
+function autoHero() {
+  clearInterval(heroT);
+  const h = $('#hero');
+  if (!h || calm.matches) return;
+  for (const ev of ['pointerdown', 'wheel', 'focusin']) h.addEventListener(ev, () => clearInterval(heroT), { passive: true });
+  heroT = setInterval(() => {
+    if (document.hidden) return;
+    const w = h.firstElementChild.offsetWidth + 12;
+    const n = (Math.round(h.scrollLeft / w) + 1) % h.children.length;
+    h.scrollTo({ left: n * w, behavior: 'smooth' });
+  }, 4500);
 }
 const keepScroll = () => history.replaceState({ ...view, y: scrollY }, '');
 function go(v) {
@@ -241,6 +311,7 @@ function go(v) {
   if (v.name === 'product') detailQty = 1;
   $('#toast').classList.remove('on');
   render();
+  enter();
   scrollTo(0, 0);
 }
 function back() {
@@ -338,15 +409,17 @@ document.addEventListener('click', (e) => {
   } else if (d.add) {
     const id = +d.add;
     setQty(id, (cart.find((i) => i.id === id)?.qty || 0) + 1);
-    buzz('medium');
+    buzz();
+    fly($('.ph img', b.closest('.card')), $('#nav').hidden ? $('.foot .btn') : $('#nav .fab'));
     document.querySelectorAll(`[data-add="${id}"]`).forEach((x) => (x.innerHTML = `<em>${cart.find((i) => i.id === id).qty}</em>`));
     drawNav($('#nav').hidden);
-    toast("Savatga qo'shildi");
+    if (calm.matches || $('#nav').hidden) toast("Savatga qo'shildi");
   } else if (d.addn) {
     const id = +d.addn;
     if (b.dataset.done) return go({ name: 'cart' });
     setQty(id, (cart.find((i) => i.id === id)?.qty || 0) + detailQty);
-    buzz('medium');
+    buzz();
+    fly($('.shot img'), b);
     b.dataset.done = 1;
     b.innerHTML = `${ic('cart')}Savatga o'tish (${count()})`;
   } else if (d.step) {
@@ -411,6 +484,7 @@ async function start() {
   view = byId(id) ? { name: 'product', id, root: true } : { name: 'home' };
   history.replaceState(view, '');
   render();
+  enter();
   if (inTg) {
     wa.ready();
     wa.expand();

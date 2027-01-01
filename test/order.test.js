@@ -2,7 +2,8 @@ import assert from 'node:assert/strict';
 import { createHmac } from 'node:crypto';
 import test from 'node:test';
 process.env.BOT_TOKEN = '1:test';
-const { buildOrder, orderMessages } = await import('../lib/orders.js');
+process.env.APP_URL = 'https://x.uz';
+const { buildOrder, orderMessages, photoCalls } = await import('../lib/orders.js');
 const { checkInitData } = await import('../lib/telegram.js');
 const user = { id: 7, first_name: 'Ali' };
 const base = { key: 'abcdefgh-1', name: 'Ali', phone: '90 123 45 67', method: 'pickup', store: 0, items: [{ id: 10, qty: 2 }] };
@@ -33,6 +34,15 @@ test('initData imzosi tekshiriladi', () => {
   assert.equal(checkInitData(sign(ok).replace('%22id%22%3A7', '%22id%22%3A8')), null);
   assert.equal(checkInitData(sign({ ...ok, auth_date: '1000' })), null);
   assert.equal(checkInitData(''), null);
+});
+test('rasmlar albom qoidasiga mos yuboriladi', () => {
+  const { order } = buildOrder(base, user);
+  const [[m, b]] = photoCalls(order, 'matn');
+  assert.equal(m, 'sendPhoto');
+  assert.match(b.photo, /^https:\/\/x\.uz\/rasmlar\/010-.*\.jpg$/);
+  assert.equal(b.caption, 'matn');
+  const many = photoCalls({ ...order, lines: Array(11).fill(order.lines[0]) });
+  assert.deepEqual(many.map((c) => c[0]), ['sendMediaGroup', 'sendPhoto']);
 });
 test("xabar HTML dan himoyalangan va bo'laklangan", () => {
   const { order } = buildOrder({ ...base, name: '<b>x' }, user);
