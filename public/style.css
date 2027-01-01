@@ -31,10 +31,10 @@ main.nonav{padding-bottom:calc(104px + var(--bottom))}
 .hero{margin:-88px 0 0;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;gap:12px;padding:0 var(--pad)}
 .hero::-webkit-scrollbar,.row::-webkit-scrollbar,.cats::-webkit-scrollbar{display:none}
 .slide{flex:0 0 100%;scroll-snap-align:center;height:214px;border-radius:26px;background:radial-gradient(circle at 82% 45%,#FF8A00 0,#d94a00 34%,#4a1c00 72%,#1A0F00 100%);color:#fff;position:relative;overflow:hidden;padding:24px 20px;text-align:left;display:flex;flex-direction:column;align-items:flex-start;box-shadow:0 14px 30px #5c26002e}
-.slide h2{font-size:25px;font-weight:800;max-width:56%}
+.slide h2{font-size:24px;font-weight:800;max-width:55%}
 .slide p{margin-top:8px;font-size:14px;line-height:1.35;max-width:52%;color:#ffe9cf}
 .slide .pill{margin-top:auto;background:#fff;color:var(--ink);font-weight:700;border-radius:99px;height:44px;padding:0 20px;display:grid;place-items:center}
-.slide .logo{position:absolute;right:12px;top:30px;width:154px;height:154px}
+.slide .logo{position:absolute;right:12px;top:34px;width:146px;height:146px}
 .slide .pic{position:absolute;right:16px;top:20px;height:174px;width:131px;object-fit:cover;border-radius:16px;transform:rotate(4deg);box-shadow:0 12px 26px #0006;background:#fff}
 .slide .big{position:absolute;right:-6px;top:38px;width:138px;height:138px;color:#fff;stroke-width:1.1}
 .dots{display:flex;justify-content:center;gap:7px;margin-top:12px}
