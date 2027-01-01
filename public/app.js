@@ -90,6 +90,8 @@ function setQty(id, qty) {
 }
 
 /* ---------- bo'laklar ---------- */
+// Raqam katta, "so'm" va "dan" kichik yoziladi
+const bigPrice = (p, n = 1) => (p.price == null ? `<span class="askp">${priceText(p)}</span>` : priceText(p, n).replace(/ (so'm)?( dan)?$/, (m) => ` <small>${m.trim()}</small>`));
 const discount = (p) => (p.old_price > p.price && p.price ? Math.round((1 - p.price / p.old_price) * 100) : 0);
 
 function card(p) {
@@ -101,7 +103,7 @@ function card(p) {
     <button class="open" data-open="${p.id}">
       <span class="ph ${p.image_type}"><img src="${esc(p.image)}" alt="" loading="lazy" decoding="async"></span>
       <span class="info"><span class="n">${esc(p.name)}</span><span class="c">${esc(p.category)}</span>
-      <span class="cost">${p.old_price ? `<s>${som(p.old_price)}</s>` : ''}<b>${priceText(p)}</b></span>${discount(p) ? `<span class="save">${som(p.old_price - p.price)} tejaysiz</span>` : ''}</span>
+      <span class="cost">${p.old_price ? `<s>${som(p.old_price)}</s>` : ''}<b>${bigPrice(p)}</b></span>${discount(p) ? `<span class="save">${som(p.old_price - p.price)} tejaysiz</span>` : ''}</span>
     </button>
     ${p.price == null
       ? `<button class="add ask" data-ask="${p.id}" aria-label="Narxini so'rash">${ic('msg')}</button>`
@@ -167,7 +169,7 @@ const views = {
     return `<section class="pd"><div class="bar"><button class="sq" data-back aria-label="Orqaga">${ic('back')}</button><button class="sq" data-share="${p.id}" aria-label="Ulashish">${ic('share')}</button></div>
       <h1>${esc(p.name)}</h1><p class="sub">${esc(p.category)}, kod ${p.id}</p>
       <button class="shot" data-zoom="${esc(p.image)}" aria-label="Rasmni kattalashtirish"><img src="${esc(p.image)}" alt="${esc(p.name)}"><i>${ic('zoom')}</i></button></section>
-      <section class="sheet"><div class="tab"><small>Narxi</small><b>${priceText(p)}</b>${p.old_price ? `<s>${som(p.old_price)}</s>` : ''}</div>
+      <section class="sheet"><div class="tab"><small>Narxi</small><b>${bigPrice(p)}</b>${p.old_price ? `<s>${som(p.old_price)}</s>` : ''}</div>
       <ul class="facts">${p.price_from ? `<li>${ic('tag')}<span>Narx turiga qarab o'zgaradi, aniq narxni do'kon tasdiqlaydi</span></li>` : ''}
         <li>${ic('truck')}<span>${esc(shop.delivery.area)} yetkazish ${som(shop.delivery.price)}</span></li>
         <li>${ic('store')}<span>${shop.stores.length} ta do'kondan o'zingiz olib ketishingiz mumkin</span></li>
@@ -183,7 +185,7 @@ const views = {
   },
   cart() {
     if (!cart.length) return page('Savat') + empty('cart', "Savat bo'sh", "Mahsulot yonidagi + tugmasini bosib savatga qo'shing.");
-    return `${page('Savat')}<div class="list">${cart.map(({ id, qty }) => { const p = byId(id); return `<article class="item"><button class="t" data-open="${id}" aria-label="${esc(p.name)}"><img src="${esc(p.image)}" alt=""></button><div class="b"><button class="n" data-open="${id}">${esc(p.name)}</button><span class="p">${priceText(p, qty)}</span><div class="r">${stepper(id, qty)}<button class="del" data-del="${id}" aria-label="O'chirish">${ic('trash')}</button></div></div></article>`; }).join('')}</div>${summary()}
+    return `${page('Savat')}<div class="list">${cart.map(({ id, qty }) => { const p = byId(id); return `<article class="item"><button class="t" data-open="${id}" aria-label="${esc(p.name)}"><img src="${esc(p.image)}" alt=""></button><div class="b"><button class="n" data-open="${id}">${esc(p.name)}</button><span class="p">${bigPrice(p, qty)}</span><div class="r">${stepper(id, qty)}<button class="del" data-del="${id}" aria-label="O'chirish">${ic('trash')}</button></div></div></article>`; }).join('')}</div>${summary()}
       ${inTg ? '' : '<div class="foot"><button class="btn" data-go="checkout">Buyurtma berish</button></div>'}`;
   },
   checkout: () => `${page('Buyurtma')}<form novalidate>

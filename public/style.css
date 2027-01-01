@@ -62,9 +62,12 @@ main.nonav{padding-bottom:calc(104px + var(--bottom))}
 .info{padding:11px 12px 14px;display:flex;flex-direction:column;flex:1;width:100%}
 .info .n{font-weight:600;font-size:14.5px;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:2.6em}
 .info .c{color:var(--muted);font-size:12.5px;margin-top:3px}
-.cost{margin-top:auto;padding-top:8px;min-height:47px;display:flex;flex-direction:column;justify-content:flex-end;padding-right:48px}
-.cost b{color:var(--price);font-size:15.5px;font-weight:800;line-height:1.2;letter-spacing:-.02em}
-.cost s,.old{color:var(--muted);font-size:12.5px}
+.cost{margin-top:auto;padding-top:8px;min-height:47px;display:flex;flex-direction:column;justify-content:flex-end;padding-right:38px}
+.cost b{color:var(--price);font-size:20px;font-weight:800;line-height:1.1;letter-spacing:-.03em}
+.cost small,.item .p small{font-size:.64em;letter-spacing:0;font-weight:700}
+.grid .cost b small{display:block}
+.cost .askp{font-size:16px;letter-spacing:-.01em}
+.cost s{color:var(--muted);font-size:14px}
 .like{position:absolute;right:8px;top:8px;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;z-index:1}
 .like span{width:34px;height:34px;border-radius:50%;background:#fffffff0;display:grid;place-items:center;box-shadow:0 2px 8px #0002}
 .like svg{width:19px;height:19px}
@@ -124,9 +127,11 @@ main.withnav{padding-bottom:calc(156px + var(--bottom))}
 .sheet{background:var(--bg);position:relative;padding:22px var(--pad) 0;margin-top:-24px;border-radius:0 26px 0 0}
 .tab{position:absolute;left:0;bottom:calc(100% - 1px);background:var(--bg);border-radius:0 26px 0 0;padding:14px 26px 0 var(--pad);min-height:62px;max-width:76%}
 .tab:after{content:"";position:absolute;left:100%;bottom:0;width:26px;height:26px;background:radial-gradient(circle at 100% 0,#0000 25.5px,var(--bg) 26px)}
-.tab small{color:var(--muted);font-size:13px;display:block}
-.tab b{color:var(--price);font-size:24px;font-weight:800;letter-spacing:-.02em;line-height:1.15}
-.tab s{color:var(--muted);display:block;font-size:14px}
+.tab>small{color:var(--muted);font-size:13px;display:block}
+.tab b{color:var(--price);font-size:31px;font-weight:800;letter-spacing:-.03em;line-height:1.1}
+.tab b small{font-size:.6em;letter-spacing:0}
+.tab .askp{font-size:24px}
+.tab s{color:var(--muted);display:block;font-size:15.5px}
 .facts{display:grid;gap:13px;padding:0;list-style:none}
 .facts li{display:flex;gap:12px;align-items:center}
 .facts svg{color:#c24e00}
@@ -154,13 +159,13 @@ main.withnav{padding-bottom:calc(156px + var(--bottom))}
 .item img{width:100%;height:100%;object-fit:contain;display:block}
 .item .b{flex:1;min-width:0;display:flex;flex-direction:column}
 .item .n{font-weight:600;line-height:1.3;text-align:left}
-.item .p{color:var(--price);font-weight:800;margin-top:3px}
+.item .p{color:var(--price);font-weight:800;font-size:19px;letter-spacing:-.02em;margin-top:2px}
 .item .r{display:flex;justify-content:space-between;align-items:center;margin-top:auto}
 .item .step{box-shadow:none;background:var(--bg)}
 .del{width:44px;height:44px;display:grid;place-items:center;color:var(--muted)}
 .sum{margin:14px var(--pad) 0;background:#fff;border-radius:16px;padding:15px 16px;display:grid;gap:9px}
 .sum div{display:flex;justify-content:space-between;gap:14px}
-.sum .tot{font-weight:800;font-size:18px;border-top:1px solid var(--line);padding-top:11px}
+.sum .tot{font-weight:800;font-size:21px;border-top:1px solid var(--line);padding-top:11px}
 .sum .tot span:last-child{color:var(--price);text-align:right}
 .sum p{font-size:13px;color:var(--muted)}
 form{padding:0 var(--pad);display:grid;gap:16px}
@@ -208,5 +213,5 @@ form{padding:0 var(--pad);display:grid;gap:16px}
 .zoom button{position:fixed;right:16px;top:calc(16px + var(--top));z-index:1}
 #toast{position:fixed;left:50%;bottom:calc(98px + var(--bottom));transform:translate(-50%,16px);background:var(--ink);color:#fff;font-weight:600;padding:12px 18px;border-radius:14px;opacity:0;pointer-events:none;transition:.2s;z-index:30;max-width:88vw;text-align:center}
 #toast.on{opacity:1;transform:translate(-50%,0)}
-@media(max-width:350px){.slide h2{font-size:20px}.slide .logo{width:124px;height:124px;right:8px}.cost b{font-size:14.5px}}
+@media(max-width:350px){.slide h2{font-size:20px}.slide .logo{width:124px;height:124px;right:8px}.cost b{font-size:15.5px}}
 @media(prefers-reduced-motion:reduce){*,*:before,#nav{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
