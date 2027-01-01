@@ -205,12 +205,12 @@ const views = {
 };
 
 /* ---------- chizish va navigatsiya ---------- */
-const noNav = ['product', 'cart', 'checkout'];
+const noNav = ['product', 'checkout'];
 function render() {
   const app = $('#app');
   app.innerHTML = views[view.name]();
-  const hide = noNav.includes(view.name) && !(view.name === 'cart' && !cart.length);
-  app.className = hide ? 'nonav' : '';
+  const hide = noNav.includes(view.name);
+  app.className = hide ? 'nonav' : view.name === 'cart' && cart.length && !inTg ? 'withnav' : '';
   drawNav(hide);
   if (inTg) {
     view.name === 'home' ? wa.BackButton.hide() : wa.BackButton.show();
@@ -225,15 +225,14 @@ function render() {
   }, { passive: true });
   autoHero();
 }
-// Panel bir marta quriladi, keyin faqat belgi suriladi: shunda rang bo'limdan bo'limga silliq o'tadi.
-const tabs = { home: 'home', categories: 'categories', catalog: 'categories', likes: 'likes', stores: 'stores', cart: 'cart' };
+// Panel bir marta quriladi, keyin faqat doira suriladi: shunda u bo'limdan bo'limga silliq o'tadi.
+const tabs = { home: 'home', done: 'home', categories: 'categories', catalog: 'categories', likes: 'likes', stores: 'stores', cart: 'cart' };
 function drawNav(hide) {
   const nav = $('#nav');
   if (!nav.firstChild) {
-    const b = (go, icon, t) => `<button data-go="${go}">${ic(icon)}${t}</button>`;
-    nav.innerHTML = '<i class="ind"></i>' + b('home', 'home', 'Asosiy') + b('categories', 'grid', 'Turkumlar')
-      + `<button class="fab" data-go="cart" aria-label="Savat">${ic('cart')}<span class="badge"></span></button>`
-      + b('likes', 'heart', 'Sevimli') + b('stores', 'store', "Do'konlar");
+    const b = (go, icon, t, extra = '') => `<button data-go="${go}"><span class="i">${ic(icon)}${extra}</span>${t}</button>`;
+    nav.innerHTML = '<i class="ball"></i>' + b('home', 'home', 'Asosiy') + b('categories', 'grid', 'Turkumlar')
+      + b('cart', 'cart', 'Savat', '<span class="badge"></span>') + b('likes', 'heart', 'Sevimli') + b('stores', 'store', "Do'konlar");
   }
   nav.hidden = hide;
   const badge = $('.badge', nav);
@@ -247,13 +246,8 @@ function drawNav(hide) {
   placeInd();
 }
 function placeInd() {
-  const on = $('#nav button.on:not(.fab)');
-  const ind = $('#nav .ind');
-  if (!ind) return;
-  ind.style.opacity = on ? 1 : 0;
-  if (!on || !on.offsetWidth) return;
-  ind.style.width = on.offsetWidth - 4 + 'px';
-  ind.style.transform = `translateX(${on.offsetLeft + 2}px)`;
+  const on = $('#nav button.on');
+  if (on?.offsetWidth) $('#nav').style.setProperty('--x', on.offsetLeft + on.offsetWidth / 2 + 'px');
 }
 addEventListener('resize', placeInd);
 
@@ -410,7 +404,7 @@ document.addEventListener('click', (e) => {
     const id = +d.add;
     setQty(id, (cart.find((i) => i.id === id)?.qty || 0) + 1);
     buzz();
-    fly($('.ph img', b.closest('.card')), $('#nav').hidden ? $('.foot .btn') : $('#nav .fab'));
+    fly($('.ph img', b.closest('.card')), $('#nav').hidden ? $('.foot .btn') : $('#nav [data-go=cart] .i'));
     document.querySelectorAll(`[data-add="${id}"]`).forEach((x) => (x.innerHTML = `<em>${cart.find((i) => i.id === id).qty}</em>`));
     drawNav($('#nav').hidden);
     if (calm.matches || $('#nav').hidden) toast("Savatga qo'shildi");
