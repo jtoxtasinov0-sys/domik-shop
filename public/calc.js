@@ -6,7 +6,8 @@ export const som = (n) => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, '\u00a0') +
 export function priceText(p, qty = 1) {
   if (p.price == null) return "Narxini so'rang";
   const v = p.price * qty;
-  return (p.currency === 'USD' ? v + '$' : som(v)) + (p.price_from ? ' dan' : '');
+  // price_estimated: do'kon hali tasdiqlamagan taxminiy narx
+  return (p.price_estimated ? '~' : '') + (p.currency === 'USD' ? v + '$' : som(v)) + (p.price_from ? ' dan' : '');
 }
 
 // items: [{ id, qty }]. So'm va dollar hech qachon qo'shilmaydi.
@@ -17,7 +18,7 @@ export function totals(items, products, deliveryPrice = 0) {
     if (!p || p.price == null) continue;
     if (p.currency === 'USD') t.usd += p.price * qty;
     else t.uzs += p.price * qty;
-    if (p.price_from) t.approx = true;
+    if (p.price_from || p.price_estimated) t.approx = true;
     t.count += qty;
   }
   t.uzs += deliveryPrice;

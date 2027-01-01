@@ -3,109 +3,118 @@
     "id": 1,
     "category": "Kovrik",
     "name": "Vanna kovrigi to'plami, to'q kulrang",
-    "price": null,
+    "price": 130000,
     "currency": "UZS",
     "price_from": false,
     "old_price": null,
     "image": "rasmlar/001-vanna-kovrigi-toplami-toq-kulrang.jpg",
     "image_type": "poster",
-    "source": "telegram"
+    "source": "telegram",
+    "price_estimated": true
   },
   {
     "id": 2,
     "category": "Kovrik",
     "name": "Vanna kovrigi to'plami, to'lqinli bej",
-    "price": null,
+    "price": 130000,
     "currency": "UZS",
     "price_from": false,
     "old_price": null,
     "image": "rasmlar/002-vanna-kovrigi-toplami-tolqinli-bej.jpg",
     "image_type": "poster",
-    "source": "telegram"
+    "source": "telegram",
+    "price_estimated": true
   },
   {
     "id": 3,
     "category": "Kovrik",
     "name": "Vanna kovrigi to'plami, bej",
-    "price": null,
+    "price": 130000,
     "currency": "UZS",
     "price_from": false,
     "old_price": null,
     "image": "rasmlar/003-vanna-kovrigi-toplami-bej.jpg",
     "image_type": "poster",
-    "source": "telegram"
+    "source": "telegram",
+    "price_estimated": true
   },
   {
     "id": 4,
     "category": "Kovrik",
     "name": "Vanna kovrigi to'plami, yashil",
-    "price": null,
+    "price": 130000,
     "currency": "UZS",
     "price_from": false,
     "old_price": null,
     "image": "rasmlar/004-vanna-kovrigi-toplami-yashil.jpg",
     "image_type": "poster",
-    "source": "telegram"
+    "source": "telegram",
+    "price_estimated": true
   },
   {
     "id": 5,
     "category": "Kovrik",
     "name": "Vanna kovrigi to'plami, oq",
-    "price": null,
+    "price": 130000,
     "currency": "UZS",
     "price_from": false,
     "old_price": null,
     "image": "rasmlar/005-vanna-kovrigi-toplami-oq.jpg",
     "image_type": "poster",
-    "source": "telegram"
+    "source": "telegram",
+    "price_estimated": true
   },
   {
     "id": 6,
     "category": "Kovrik",
     "name": "Eshik oldi kovrigi 75x45, lola naqshli",
-    "price": null,
+    "price": 60000,
     "currency": "UZS",
     "price_from": false,
     "old_price": null,
     "image": "rasmlar/006-eshik-oldi-kovrigi-75x45-lola-naqshli.jpg",
     "image_type": "poster",
-    "source": "telegram"
+    "source": "telegram",
+    "price_estimated": true
   },
   {
     "id": 7,
     "category": "Kovrik",
     "name": "Eshik oldi kovrigi 80x50, teshikli yarim doira",
-    "price": null,
+    "price": 80000,
     "currency": "UZS",
     "price_from": false,
     "old_price": null,
     "image": "rasmlar/007-eshik-oldi-kovrigi-80x50-teshikli-yarim.jpg",
     "image_type": "poster",
-    "source": "telegram"
+    "source": "telegram",
+    "price_estimated": true
   },
   {
     "id": 8,
     "category": "Kovrik",
     "name": "Eshik oldi kovrigi 75x45, rezina",
-    "price": null,
+    "price": 60000,
     "currency": "UZS",
     "price_from": false,
     "old_price": null,
     "image": "rasmlar/008-eshik-oldi-kovrigi-75x45-rezina.jpg",
     "image_type": "poster",
-    "source": "telegram"
+    "source": "telegram",
+    "price_estimated": true
   },
   {
     "id": 9,
     "category": "Kovrik",
     "name": "Eshik oldi kovrigi 75x45, teshikli",
-    "price": null,
+    "price": 70000,
     "currency": "UZS",
     "price_from": false,
     "old_price": null,
     "image": "rasmlar/009-eshik-oldi-kovrigi-75x45-teshikli.jpg",
     "image_type": "poster",
-    "source": "telegram"
+    "source": "telegram",
+    "price_estimated": true
   },
   {
     "id": 10,
@@ -159,13 +168,14 @@
     "id": 14,
     "category": "Kovrik",
     "name": "Vanna uchun sirpanmas kovrik 34x68",
-    "price": null,
+    "price": 40000,
     "currency": "UZS",
     "price_from": false,
     "old_price": null,
     "image": "rasmlar/014-vanna-uchun-sirpanmas-kovrik-34x68.jpg",
     "image_type": "poster",
-    "source": "telegram"
+    "source": "telegram",
+    "price_estimated": true
   },
   {
     "id": 15,
@@ -183,37 +193,40 @@
     "id": 16,
     "category": "Saqlash",
     "name": "Kiyim osgich, bir qatorli",
-    "price": null,
+    "price": 200000,
     "currency": "UZS",
     "price_from": false,
     "old_price": null,
     "image": "rasmlar/016-kiyim-osgich-bir-qatorli.jpg",
     "image_type": "poster",
-    "source": "telegram"
+    "source": "telegram",
+    "price_estimated": true
   },
   {
     "id": 17,
     "category": "Saqlash",
     "name": "Komod, 4 tortmali",
-    "price": null,
+    "price": 350000,
     "currency": "UZS",
     "price_from": false,
     "old_price": null,
     "image": "rasmlar/017-komod-4-tortmali.jpg",
     "image_type": "poster",
-    "source": "telegram"
+    "source": "telegram",
+    "price_estimated": true
   },
   {
     "id": 18,
     "category": "Kovrik",
     "name": "Vanna kovrigi to'plami 140x70, sharqona",
-    "price": null,
+    "price": 180000,
     "currency": "UZS",
     "price_from": false,
     "old_price": null,
     "image": "rasmlar/018-vanna-kovrigi-toplami-140x70-sharqona.jpg",
     "image_type": "poster",
-    "source": "telegram"
+    "source": "telegram",
+    "price_estimated": true
   },
   {
     "id": 19,
@@ -231,37 +244,40 @@
     "id": 20,
     "category": "Saqlash",
     "name": "Uch qavatli tokcha CY-602",
-    "price": null,
+    "price": 220000,
     "currency": "UZS",
     "price_from": false,
     "old_price": null,
     "image": "rasmlar/020-uch-qavatli-tokcha-cy-602.jpg",
     "image_type": "poster",
-    "source": "telegram"
+    "source": "telegram",
+    "price_estimated": true
   },
   {
     "id": 21,
     "category": "Saqlash",
     "name": "Kir savati",
-    "price": null,
+    "price": 120000,
     "currency": "UZS",
     "price_from": false,
     "old_price": null,
     "image": "rasmlar/021-kir-savati.jpg",
     "image_type": "poster",
-    "source": "telegram"
+    "source": "telegram",
+    "price_estimated": true
   },
   {
     "id": 22,
     "category": "Tozalash",
     "name": "Cho'tka va xokandoz to'plami, buklanadigan",
-    "price": null,
+    "price": 70000,
     "currency": "UZS",
     "price_from": false,
     "old_price": null,
     "image": "rasmlar/022-chotka-va-xokandoz-toplami-buklanadigan.jpg",
     "image_type": "poster",
-    "source": "telegram"
+    "source": "telegram",
+    "price_estimated": true
   },
   {
     "id": 23,
@@ -291,73 +307,79 @@
     "id": 25,
     "category": "Saqlash",
     "name": "Qopqoqli idish, ayiqchali",
-    "price": null,
+    "price": 40000,
     "currency": "UZS",
     "price_from": false,
     "old_price": null,
     "image": "rasmlar/025-qopqoqli-idish-ayiqchali.jpg",
     "image_type": "poster",
-    "source": "telegram"
+    "source": "telegram",
+    "price_estimated": true
   },
   {
     "id": 26,
     "category": "Boshqa",
     "name": "Bolalar taglik kursisi",
-    "price": null,
+    "price": 50000,
     "currency": "UZS",
     "price_from": false,
     "old_price": null,
     "image": "rasmlar/026-bolalar-taglik-kursisi.jpg",
     "image_type": "poster",
-    "source": "telegram"
+    "source": "telegram",
+    "price_estimated": true
   },
   {
     "id": 27,
     "category": "Vanna",
     "name": "Dush pardasi PEVA 180x180",
-    "price": null,
+    "price": 50000,
     "currency": "UZS",
     "price_from": false,
     "old_price": null,
     "image": "rasmlar/027-dush-pardasi-peva-180x180.jpg",
     "image_type": "poster",
-    "source": "telegram"
+    "source": "telegram",
+    "price_estimated": true
   },
   {
     "id": 28,
     "category": "Kovrik",
     "name": "Eshik oldi kovrigi, mozaika",
-    "price": null,
+    "price": 70000,
     "currency": "UZS",
     "price_from": false,
     "old_price": null,
     "image": "rasmlar/028-eshik-oldi-kovrigi-mozaika.jpg",
     "image_type": "poster",
-    "source": "telegram"
+    "source": "telegram",
+    "price_estimated": true
   },
   {
     "id": 29,
     "category": "Kovrik",
     "name": "Eshik oldi kovrigi Asia Home Welcome",
-    "price": null,
+    "price": 70000,
     "currency": "UZS",
     "price_from": false,
     "old_price": null,
     "image": "rasmlar/029-eshik-oldi-kovrigi-asia-home-welcome.jpg",
     "image_type": "poster",
-    "source": "telegram"
+    "source": "telegram",
+    "price_estimated": true
   },
   {
     "id": 30,
     "category": "Dekor",
     "name": "Dekorativ lampa",
-    "price": null,
+    "price": 150000,
     "currency": "UZS",
     "price_from": false,
     "old_price": null,
     "image": "rasmlar/030-dekorativ-lampa.jpg",
     "image_type": "poster",
-    "source": "telegram"
+    "source": "telegram",
+    "price_estimated": true
   },
   {
     "id": 31,
@@ -399,25 +421,27 @@
     "id": 34,
     "category": "Dasturxon",
     "name": "Zig'ir dasturxon 220x150",
-    "price": null,
+    "price": 160000,
     "currency": "UZS",
     "price_from": false,
     "old_price": null,
     "image": "rasmlar/034-zigir-dasturxon-220x150.jpg",
     "image_type": "poster",
-    "source": "telegram"
+    "source": "telegram",
+    "price_estimated": true
   },
   {
     "id": 35,
     "category": "Vanna",
     "name": "Vanna to'plami 14 tasi 1 da",
-    "price": null,
+    "price": 130000,
     "currency": "UZS",
     "price_from": false,
     "old_price": null,
     "image": "rasmlar/035-vanna-toplami-14-tasi-1-da.jpg",
     "image_type": "poster",
-    "source": "telegram"
+    "source": "telegram",
+    "price_estimated": true
   },
   {
     "id": 36,
@@ -447,13 +471,14 @@
     "id": 38,
     "category": "Texnika",
     "name": "Blender Beltop BT-HB-7001",
-    "price": null,
+    "price": 180000,
     "currency": "UZS",
     "price_from": false,
     "old_price": null,
     "image": "rasmlar/038-blender-beltop-bt-hb-7001.jpg",
     "image_type": "poster",
-    "source": "telegram"
+    "source": "telegram",
+    "price_estimated": true
   },
   {
     "id": 39,
@@ -507,61 +532,66 @@
     "id": 43,
     "category": "Kovrik",
     "name": "Oval rezina kovrik Welcome",
-    "price": null,
+    "price": 80000,
     "currency": "UZS",
     "price_from": false,
     "old_price": null,
     "image": "rasmlar/043-oval-rezina-kovrik-welcome.jpg",
     "image_type": "poster",
-    "source": "telegram"
+    "source": "telegram",
+    "price_estimated": true
   },
   {
     "id": 44,
     "category": "Dekor",
     "name": "Ramkali rasm 70x130, kuz",
-    "price": null,
+    "price": 350000,
     "currency": "UZS",
     "price_from": false,
     "old_price": null,
     "image": "rasmlar/044-ramkali-rasm-70x130-kuz.jpg",
     "image_type": "poster",
-    "source": "telegram"
+    "source": "telegram",
+    "price_estimated": true
   },
   {
     "id": 45,
     "category": "Texnika",
     "name": "Isitgich Veko VK-2026, 1200W",
-    "price": null,
+    "price": 140000,
     "currency": "UZS",
     "price_from": false,
     "old_price": null,
     "image": "rasmlar/045-isitgich-veko-vk-2026-1200w.jpg",
     "image_type": "poster",
-    "source": "telegram"
+    "source": "telegram",
+    "price_estimated": true
   },
   {
     "id": 46,
     "category": "Texnika",
     "name": "Kvars isitgich Minix K-2000",
-    "price": null,
+    "price": 180000,
     "currency": "UZS",
     "price_from": false,
     "old_price": null,
     "image": "rasmlar/046-kvars-isitgich-minix-k-2000.jpg",
     "image_type": "poster",
-    "source": "telegram"
+    "source": "telegram",
+    "price_estimated": true
   },
   {
     "id": 47,
     "category": "Texnika",
     "name": "Kvars isitgich Nikai LX-1903",
-    "price": null,
+    "price": 250000,
     "currency": "UZS",
     "price_from": false,
     "old_price": null,
     "image": "rasmlar/047-kvars-isitgich-nikai-lx-1903.jpg",
     "image_type": "poster",
-    "source": "telegram"
+    "source": "telegram",
+    "price_estimated": true
   },
   {
     "id": 48,
@@ -615,13 +645,14 @@
     "id": 52,
     "category": "Oshxona",
     "name": "Qozon Vicalina Polaris VL-0626, 5.4 l",
-    "price": null,
+    "price": 300000,
     "currency": "UZS",
     "price_from": false,
     "old_price": null,
     "image": "rasmlar/052-qozon-vicalina-polaris-vl-0626-5-4-l.jpg",
     "image_type": "poster",
-    "source": "telegram"
+    "source": "telegram",
+    "price_estimated": true
   },
   {
     "id": 53,
@@ -867,13 +898,14 @@
     "id": 73,
     "category": "Go'zallik",
     "name": "Yuz niqoblari Form Stoy",
-    "price": null,
+    "price": 10000,
     "currency": "UZS",
     "price_from": false,
     "old_price": null,
     "image": "rasmlar/073-yuz-niqoblari-form-stoy.jpg",
     "image_type": "poster",
-    "source": "telegram"
+    "source": "telegram",
+    "price_estimated": true
   },
   {
     "id": 74,
@@ -903,13 +935,14 @@
     "id": 76,
     "category": "Go'zallik",
     "name": "Yuz niqobi Arine Pearl",
-    "price": null,
+    "price": 10000,
     "currency": "UZS",
     "price_from": false,
     "old_price": null,
     "image": "rasmlar/076-yuz-niqobi-arine-pearl.jpg",
     "image_type": "poster",
-    "source": "telegram"
+    "source": "telegram",
+    "price_estimated": true
   },
   {
     "id": 77,
@@ -1191,13 +1224,14 @@
     "id": 100,
     "category": "Texnika",
     "name": "Kiyim tozalagich Marske MS-9100",
-    "price": null,
+    "price": 80000,
     "currency": "UZS",
     "price_from": false,
     "old_price": null,
     "image": "rasmlar/100-kiyim-tozalagich-marske-ms-9100.jpg",
     "image_type": "poster",
-    "source": "telegram"
+    "source": "telegram",
+    "price_estimated": true
   },
   {
     "id": 101,
@@ -1827,13 +1861,14 @@
     "id": 153,
     "category": "Texnika",
     "name": "Kuler (issiq va sovuq suv)",
-    "price": null,
+    "price": 900000,
     "currency": "UZS",
     "price_from": false,
     "old_price": null,
     "image": "rasmlar/153-kuler.jpg",
     "image_type": "photo",
-    "source": "instagram"
+    "source": "instagram",
+    "price_estimated": true
   },
   {
     "id": 154,
@@ -1863,13 +1898,14 @@
     "id": 156,
     "category": "Oshxona",
     "name": "Elektr termos Foodie",
-    "price": null,
+    "price": 200000,
     "currency": "UZS",
     "price_from": false,
     "old_price": null,
     "image": "rasmlar/156-termos-foodie.jpg",
     "image_type": "photo",
-    "source": "instagram"
+    "source": "instagram",
+    "price_estimated": true
   },
   {
     "id": 157,
@@ -1995,13 +2031,14 @@
     "id": 167,
     "category": "Kovrik",
     "name": "Vanna to'plami Zebra",
-    "price": null,
+    "price": 140000,
     "currency": "UZS",
     "price_from": false,
     "old_price": null,
     "image": "rasmlar/167-vanna-zebra.jpg",
     "image_type": "photo",
-    "source": "instagram"
+    "source": "instagram",
+    "price_estimated": true
   },
   {
     "id": 168,
@@ -2019,13 +2056,14 @@
     "id": 169,
     "category": "Kovrik",
     "name": "Dumaloq kovrik",
-    "price": null,
+    "price": 120000,
     "currency": "UZS",
     "price_from": false,
     "old_price": null,
     "image": "rasmlar/169-dumaloq-kovrik.jpg",
     "image_type": "photo",
-    "source": "instagram"
+    "source": "instagram",
+    "price_estimated": true
   },
   {
     "id": 170,
@@ -2055,25 +2093,27 @@
     "id": 172,
     "category": "Saqlash",
     "name": "Oq plastik komodlar",
-    "price": null,
+    "price": 350000,
     "currency": "UZS",
     "price_from": false,
     "old_price": null,
     "image": "rasmlar/172-komod-oq.jpg",
     "image_type": "photo",
-    "source": "instagram"
+    "source": "instagram",
+    "price_estimated": true
   },
   {
     "id": 173,
     "category": "Saqlash",
     "name": "Poyabzal shkafi",
-    "price": null,
+    "price": 600000,
     "currency": "UZS",
     "price_from": false,
     "old_price": null,
     "image": "rasmlar/173-poyabzal-shkafi.jpg",
     "image_type": "photo",
-    "source": "instagram"
+    "source": "instagram",
+    "price_estimated": true
   },
   {
     "id": 174,
@@ -2127,25 +2167,27 @@
     "id": 178,
     "category": "Dekor",
     "name": "Devor soati (oltin barg)",
-    "price": null,
+    "price": 220000,
     "currency": "UZS",
     "price_from": false,
     "old_price": null,
     "image": "rasmlar/178-soat-oltin.jpg",
     "image_type": "photo",
-    "source": "instagram"
+    "source": "instagram",
+    "price_estimated": true
   },
   {
     "id": 179,
     "category": "Dekor",
     "name": "Devor soati (gulli)",
-    "price": null,
+    "price": 220000,
     "currency": "UZS",
     "price_from": false,
     "old_price": null,
     "image": "rasmlar/179-soat-gulli.jpg",
     "image_type": "photo",
-    "source": "instagram"
+    "source": "instagram",
+    "price_estimated": true
   },
   {
     "id": 180,
@@ -2163,13 +2205,14 @@
     "id": 181,
     "category": "Dekor",
     "name": "Yulduz lampa",
-    "price": null,
+    "price": 100000,
     "currency": "UZS",
     "price_from": false,
     "old_price": null,
     "image": "rasmlar/181-lampa-yulduz.jpg",
     "image_type": "photo",
-    "source": "instagram"
+    "source": "instagram",
+    "price_estimated": true
   },
   {
     "id": 182,
@@ -2199,12 +2242,13 @@
     "id": 184,
     "category": "Boshqa",
     "name": "Musiqali baraban",
-    "price": null,
+    "price": 120000,
     "currency": "UZS",
     "price_from": false,
     "old_price": null,
     "image": "rasmlar/184-oyinchoq-baraban.jpg",
     "image_type": "photo",
-    "source": "instagram"
+    "source": "instagram",
+    "price_estimated": true
   }
 ]

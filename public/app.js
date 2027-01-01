@@ -102,12 +102,12 @@ function card(p) {
     <button class="like ${liked ? 'on' : ''}" data-like="${p.id}" aria-pressed="${liked}" aria-label="Sevimlilarga"><span>${ic('heart')}</span></button>
     <button class="open" data-open="${p.id}">
       <span class="ph ${p.image_type}"><img src="${esc(p.image)}" alt="" loading="lazy" decoding="async"></span>
-      <span class="info"><span class="n">${esc(p.name)}</span><span class="c">${esc(p.category)}</span>
+      <span class="info"><span class="n">${esc(p.name)}</span><span class="c">${p.price_estimated ? 'Narxi taxminan' : esc(p.category)}</span>
       <span class="cost">${p.old_price ? `<s>${som(p.old_price)}</s>` : ''}<b>${bigPrice(p)}</b></span>${discount(p) ? `<span class="save">${som(p.old_price - p.price)} tejaysiz</span>` : ''}</span>
     </button>
-    ${p.price == null
+    <div class="addw">${p.price == null
       ? `<button class="add ask" data-ask="${p.id}" aria-label="Narxini so'rash">${ic('msg')}</button>`
-      : `<button class="add" data-add="${p.id}" aria-label="Savatga qo'shish">${n ? `<em>${n}</em>` : ic('plus')}</button>`}
+      : `<button class="add" data-add="${p.id}" aria-label="Savatga qo'shish">${n ? `<em>${n}</em>` : ic('plus')}</button>`}</div>
   </article>`;
 }
 const stepper = (id, n) => `<div class="step"><button data-step="${id}" data-d="-1" aria-label="Kamaytirish" ${n <= 1 ? 'disabled' : ''}>${ic('minus')}</button><span>${n}</span><button data-step="${id}" data-d="1" aria-label="Ko'paytirish" ${n >= MAX_QTY ? 'disabled' : ''}>${ic('plus')}</button></div>`;
@@ -120,14 +120,14 @@ function summary() {
     ${t.delivery ? `<div><span>Yetkazish</span><span>${som(t.delivery)}</span></div>` : ''}
     <div class="tot"><span>Jami</span><span>${totalText(t)}</span></div>
     ${t.usd ? "<p>Dollardagi narx so'mga qo'shilmagan, alohida ko'rsatilgan.</p>" : ''}
-    ${t.approx ? "<p>Savatda narxi \"dan\" boshlanadigan mahsulot bor. Summa taxminiy, do'kon tasdiqlaydi.</p>" : ''}</section>`;
+    ${t.approx ? "<p>Savatda narxi taxminiy mahsulot bor. Aniq summani do'kon aytadi.</p>" : ''}</section>`;
 }
 
 const norm = (s) => s.toLowerCase().replace(/['‘’ʻʼ`]/g, '');
 function found() {
   const words = norm(view.q || '').split(/\s+/).filter(Boolean);
   return products.filter((p) => (!view.cat || (view.cat === '%' ? discount(p) : p.category === view.cat)) && words.every((w) => norm(`${p.name} ${p.category} ${p.id}`).includes(w)))
-    .sort((a, b) => (a.price == null) - (b.price == null)); // narxi borlar oldinda
+    .sort((a, b) => (a.price == null || !!a.price_estimated) - (b.price == null || !!b.price_estimated)); // aniq narxlilar oldinda
 }
 const results = () => {
   const l = found();
@@ -139,7 +139,7 @@ const views = {
   home() {
     const sale = products.filter(discount);
     const top = sale.reduce((a, b) => (discount(b) > discount(a) ? b : a));
-    const rest = products.filter((p) => p.price != null && !discount(p));
+    const rest = products.filter((p) => p.price != null && !p.price_estimated && !discount(p));
     // Har turkumdan navbat bilan olamiz, bosh sahifa bir xil bo'lib qolmasin
     const mix = [];
     for (let i = 0; mix.length < 24; i++) for (const c of cats) { const p = rest.filter((x) => x.category === c)[i]; if (p && mix.length < 24) mix.push(p); }
@@ -170,7 +170,7 @@ const views = {
       <h1>${esc(p.name)}</h1><p class="sub">${esc(p.category)}, kod ${p.id}</p>
       <button class="shot" data-zoom="${esc(p.image)}" aria-label="Rasmni kattalashtirish"><img src="${esc(p.image)}" alt="${esc(p.name)}"><i>${ic('zoom')}</i></button></section>
       <section class="sheet"><div class="tab"><small>Narxi</small><b>${bigPrice(p)}</b>${p.old_price ? `<s>${som(p.old_price)}</s>` : ''}</div>
-      <ul class="facts">${p.price_from ? `<li>${ic('tag')}<span>Narx turiga qarab o'zgaradi, aniq narxni do'kon tasdiqlaydi</span></li>` : ''}
+      <ul class="facts">${p.price_estimated ? `<li>${ic('tag')}<span>Narxi taxminan, aniq narxini do'kon tasdiqlaydi</span></li>` : ''}${p.price_from ? `<li>${ic('tag')}<span>Narx turiga qarab o'zgaradi, aniq narxni do'kon tasdiqlaydi</span></li>` : ''}
         <li>${ic('truck')}<span>${esc(shop.delivery.area)} yetkazish ${som(shop.delivery.price)}</span></li>
         <li>${ic('store')}<span>${shop.stores.length} ta do'kondan o'zingiz olib ketishingiz mumkin</span></li>
         <li>${ic('card')}<span>Foizsiz muddatli to'lov bor</span></li></ul>

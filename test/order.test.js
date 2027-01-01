@@ -25,8 +25,13 @@ test("yetkazish 15 000 qo'shadi, dollar alohida, 'dan' taxminiy", () => {
   assert.equal(order.approx, true);
 });
 test("noto'g'ri buyurtma rad etiladi", () => {
-  for (const bad of [{ items: [{ id: 1, qty: 1 }] }, { items: [] }, { items: [{ id: 10, qty: -1 }] }, { items: [{ id: 10, qty: 1.5 }] }, { phone: '12' }, { name: '' }, { method: 'delivery', address: '' }, { store: 9 }, { key: '' }])
+  for (const bad of [{ items: [{ id: 9999, qty: 1 }] }, { items: [] }, { items: [{ id: 10, qty: -1 }] }, { items: [{ id: 10, qty: 1.5 }] }, { phone: '12' }, { name: '' }, { method: 'delivery', address: '' }, { store: 9 }, { key: '' }])
     assert.ok(buildOrder({ ...base, ...bad }, user).error, JSON.stringify(bad));
+});
+test("taxminiy narx belgilanadi", () => {
+  const { order } = buildOrder({ ...base, items: [{ id: 1, qty: 1 }] }, user);
+  assert.match(order.lines[0].sum, /^~/);
+  assert.equal(order.approx, true);
 });
 test('initData imzosi tekshiriladi', () => {
   const ok = { auth_date: now(), user: JSON.stringify(user) };

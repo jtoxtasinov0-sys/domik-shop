@@ -24,3 +24,5 @@ Faqat `public/products.json` da. Do'kon ma'lumotlari `public/shop.json` da.
 ## Kompyuterda ishga tushirish
 
 `.env.example` ni `.env` ga nusxalang, `npm install`, `npm start`. Testlar: `npm test`.
+
+`"price_estimated": true` bo'lgan narx taxminiy: saytda `~` belgisi va "Narxi taxminan" yozuvi bilan chiqadi. Do'kon aniq narxni aytgach, `price` ni to'g'rilab, shu qatorni o'chiring.
