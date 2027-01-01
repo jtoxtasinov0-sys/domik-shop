@@ -86,7 +86,7 @@ main.nonav{padding-bottom:calc(104px + var(--bottom))}
 #nav .i{position:relative;display:block;height:24px;transition:transform .4s cubic-bezier(.3,1.5,.5,1),color .3s}
 #nav .i svg{width:22px;height:22px;display:block}
 #nav button.on{color:var(--yellow);font-weight:700}
-#nav button.on .i{transform:translateY(-22px) scale(1.1);color:var(--ink);transition-delay:.16s}
+#nav button.on .i{transform:translateY(-18px) scale(1.1);color:var(--ink);transition-delay:.16s}
 .badge{position:absolute;right:-12px;top:-7px;min-width:19px;height:19px;padding:0 5px;border-radius:99px;background:var(--price);color:var(--ink);font-weight:800;font-size:11.5px;display:grid;place-items:center}
 #nav .on .badge{background:#fff;box-shadow:0 2px 6px #0003}
 .badge:empty{display:none}
