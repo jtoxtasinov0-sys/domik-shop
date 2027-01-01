@@ -1,0 +1,39 @@
+{
+  "name": "Domik Shop",
+  "city": "Buxoro",
+  "hours": "09:00-20:00",
+  "phones": [
+    "+998335002225",
+    "+998914117337"
+  ],
+  "telegram": "https://t.me/domikshop1",
+  "instagram": "https://www.instagram.com/domikshop1/",
+  "stores": [
+    {
+      "name": "1-do'kon",
+      "address": "Buxoro savdo majmuasi, Opto Go yonida"
+    },
+    {
+      "name": "2-do'kon",
+      "address": "Buxoro savdo majmuasi ro'parasida, Sergosht yonida"
+    }
+  ],
+  "telegram_admin": "https://t.me/domikshop11",
+  "installment": {
+    "available": true,
+    "interest_free": true,
+    "terms": null
+  },
+  "delivery": {
+    "available": true,
+    "price": 15000,
+    "area": "Buxoro shahri ichida"
+  },
+  "colors": {
+    "primary": "#FF8A00",
+    "yellow": "#FFD21A",
+    "price": "#FF5A00",
+    "background": "#FFF6E6",
+    "text": "#1A0F00"
+  }
+}

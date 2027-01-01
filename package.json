@@ -1,0 +1,17 @@
+{
+  "name": "domik-shop",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "start": "node --env-file-if-exists=.env scripts/server.js",
+    "test": "node --test test/*.test.js",
+    "admin-code": "node --env-file-if-exists=.env -e \"import('./lib/telegram.js').then(t=>console.log('/admin '+t.adminCode()))\""
+  },
+  "dependencies": {
+    "@neondatabase/serverless": "^1.2.2"
+  }
+}
